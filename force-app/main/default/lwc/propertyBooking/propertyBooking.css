@@ -1,0 +1,33 @@
+:host{
+
+    display:block;
+
+}
+
+.button-section{
+
+    margin-top:25px;
+
+    text-align:right;
+
+}
+
+lightning-card{
+
+    border-radius:16px;
+
+}
+
+.slds-p-around_large{
+
+    background:#ffffff;
+
+}
+
+.tenant-item {
+    cursor: pointer;
+}
+
+.tenant-item:hover {
+    background: #f3f3f3;
+}

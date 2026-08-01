@@ -1,0 +1,35 @@
+<template>
+
+    <lightning-card
+        title="Lease Agreements"
+        icon-name="standard:contract">
+
+        <template if:true={leaseAgreements}>
+
+            <lightning-datatable
+
+                key-field="Id"
+
+                data={leaseAgreements}
+
+                columns={columns}
+
+                hide-checkbox-column>
+
+            </lightning-datatable>
+
+        </template>
+
+        <template if:true={error}>
+
+            <div class="slds-p-around_medium slds-text-color_error">
+
+                Unable to load Lease Agreements.
+
+            </div>
+
+        </template>
+
+    </lightning-card>
+
+</template>

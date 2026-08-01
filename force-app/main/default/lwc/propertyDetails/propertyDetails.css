@@ -1,0 +1,288 @@
+:host {
+    display: block;
+    background: #f4f6f9;
+    padding: 16px;
+    font-family: "Salesforce Sans", Arial, sans-serif;
+}
+
+/* ===================================================
+   Header Card
+=================================================== */
+
+.header-card {
+
+    background: linear-gradient(135deg,#2E7D32,#4CAF50);
+
+    color: white;
+
+    border-radius: 18px;
+
+    padding: 20px 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    box-shadow: 0 10px 22px rgba(0,0,0,.15);
+
+    margin-bottom: 18px;
+
+}
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.property-icon{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+    margin-right:16px;
+
+}
+
+.header-left h1{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin:0;
+
+}
+
+.header-left p{
+
+    margin-top:4px;
+
+    font-size:15px;
+
+    opacity:.95;
+
+}
+
+.header-right{
+
+    text-align:right;
+
+}
+
+.rent{
+
+    font-size:36px;
+
+    font-weight:bold;
+
+}
+
+.rent span{
+
+    font-size:18px;
+
+    font-weight:400;
+
+}
+
+.status{
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.18);
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+/* ===================================================
+   Details Container
+=================================================== */
+
+.details-container{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+/* ===================================================
+   Section Cards
+=================================================== */
+
+.section{
+
+    background:#ffffff;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    margin-bottom:16px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+
+}
+
+.section h2{
+
+    color:#2E7D32;
+
+    font-size:22px;
+
+    margin-bottom:18px;
+
+    font-weight:600;
+
+}
+
+/* ===================================================
+   Grid
+=================================================== */
+
+.detail-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.detail-grid label{
+
+    display:block;
+
+    color:#777;
+
+    font-size:12px;
+
+    margin-bottom:4px;
+
+    font-weight:600;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+}
+
+.detail-grid p{
+
+    margin:0;
+
+    font-size:18px;
+
+    color:#222;
+
+    font-weight:600;
+
+}
+
+/* ===================================================
+   Description
+=================================================== */
+
+.description-box{
+
+    background:#F8F9FA;
+
+    border-left:5px solid #4CAF50;
+
+    padding:16px;
+
+    border-radius:10px;
+
+    color:#555;
+
+    line-height:1.5;
+
+    font-size:15px;
+
+}
+
+/* ===================================================
+   Hover Effect
+=================================================== */
+
+.section:hover{
+
+    transform:translateY(-2px);
+
+    transition:.25s;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+/* ===================================================
+   Responsive
+=================================================== */
+
+@media(max-width:900px){
+
+    .detail-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .header-card{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .header-right{
+
+        margin-top:15px;
+
+        text-align:left;
+
+    }
+
+    .detail-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

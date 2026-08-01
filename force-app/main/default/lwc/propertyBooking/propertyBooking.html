@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="Book Property" icon-name="utility:checkin">
+
+        <div class="slds-p-around_large">
+
+         <lightning-record-picker
+    label="Tenant"
+    placeholder="Search Tenant..."
+    object-api-name="Tenant__c"
+    onchange={handleTenantChange}>
+</lightning-record-picker>
+            <!-- Start Date -->
+            <lightning-input
+                type="date"
+                label="Start Date"
+                onchange={handleStartDate}>
+            </lightning-input>
+
+            <!-- End Date -->
+            <lightning-input
+                type="date"
+                label="End Date"
+                onchange={handleEndDate}>
+            </lightning-input>
+
+          <lightning-input
+    type="number"
+    label="Agreed Rent"
+    value={agreedRent}
+    onchange={handleAgreedRent}>
+</lightning-input>
+
+            <!-- Terms -->
+            <lightning-textarea
+                label="Terms"
+                onchange={handleTerms}>
+            </lightning-textarea>
+
+            <div class="button-section slds-m-top_medium">
+
+                <lightning-button
+                    variant="brand"
+                    label="Book Property"
+                    onclick={handleBooking}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

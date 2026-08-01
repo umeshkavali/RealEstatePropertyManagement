@@ -1,0 +1,152 @@
+<template>
+
+    <template if:true={property}>
+
+        <!-- Header Card -->
+        <div class="header-card">
+
+            <div class="header-left">
+
+                <div class="property-icon">
+                    🏠
+                </div>
+
+                <div>
+
+                    <h1>{property.Name}</h1>
+
+                    <p>{property.Type__c} Property</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="rent">
+
+                    ₹ {property.Rent__c}
+
+                    <span>/ Month</span>
+
+                </div>
+
+                <div class="status">
+
+                    {property.Status__c}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Details Card -->
+
+        <lightning-card>
+
+            <div class="details-container">
+
+                <!-- Location -->
+
+                <div class="section">
+
+                    <h2>📍 Location</h2>
+
+                    <div class="detail-grid">
+
+                        <div>
+
+                            <label>City</label>
+
+                            <p>{property.City__c}</p>
+
+                        </div>
+
+                        <div>
+
+                            <label>State</label>
+
+                            <p>{property.State__c}</p>
+
+                        </div>
+
+                        <div>
+
+                            <label>Country</label>
+
+                            <p>{property.Country__c}</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Property Info -->
+
+                <div class="section">
+
+                    <h2>🏡 Property Information</h2>
+
+                    <div class="detail-grid">
+
+                        <div>
+
+                            <label>Type</label>
+
+                            <p>{property.Type__c}</p>
+
+                        </div>
+
+                        <div>
+
+                            <label>Furnishing</label>
+
+                            <p>{property.Furnishing_Status__c}</p>
+
+                        </div>
+
+                        <div>
+
+                            <label>Rent</label>
+
+                            <p>₹ {property.Rent__c}</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Description -->
+
+                <div class="section">
+
+                    <h2>📝 Description</h2>
+
+                    <div class="description-box">
+
+                        {property.Description__c}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </lightning-card>
+
+    </template>
+
+    <template if:true={error}>
+
+        <div class="slds-text-color_error slds-p-around_large">
+
+            Unable to load Property Details.
+
+        </div>
+
+    </template>
+
+</template>
