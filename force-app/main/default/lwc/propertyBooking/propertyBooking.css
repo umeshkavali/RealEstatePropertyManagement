@@ -31,3 +31,22 @@ lightning-card{
 .tenant-item:hover {
     background: #f3f3f3;
 }
+.occupied-message{
+
+    background:#fdecea;
+
+    color:#b71c1c;
+
+    padding:18px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    margin:20px;
+
+    border:1px solid #ef9a9a;
+
+}

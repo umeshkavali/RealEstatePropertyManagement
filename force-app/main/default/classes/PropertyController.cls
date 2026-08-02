@@ -169,4 +169,16 @@ public static List<Lease_Agreement__c> getLeaseAgreements(Id propertyId) {
     ];
 
 }
+@AuraEnabled(cacheable=true)
+public static String getPropertyStatus(Id propertyId) {
+
+    Property__c property = [
+        SELECT Status__c
+        FROM Property__c
+        WHERE Id = :propertyId
+        LIMIT 1
+    ];
+
+    return property.Status__c;
+}
 }

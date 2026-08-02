@@ -5,6 +5,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import bookProperty from '@salesforce/apex/PropertyController.bookProperty';
 import searchTenants from '@salesforce/apex/TenantController.searchTenants';
 import getPropertyRent from '@salesforce/apex/PropertyController.getPropertyRent';
+import getPropertyStatus from '@salesforce/apex/PropertyController.getPropertyStatus';
 
 export default class PropertyBooking extends NavigationMixin(LightningElement) {
 
@@ -15,40 +16,51 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
     showDropdown = false;
     selectedTenantName = '';
 
+    propertyStatus;
+    isOccupied = false;
+
     tenantId;
     startDate;
     endDate;
     agreedRent;
     terms;
 
+    // ==========================================
+    // Load Property Details
+    // ==========================================
+
     connectedCallback() {
 
+        // Get Property Rent
         getPropertyRent({ propertyId: this.recordId })
-
             .then(result => {
-
                 this.agreedRent = result;
-
             })
-
             .catch(error => {
+                console.error('Rent Error:', error);
+            });
 
-                console.error(error);
-
+        // Get Property Status
+        getPropertyStatus({ propertyId: this.recordId })
+            .then(result => {
+                this.propertyStatus = result;
+                this.isOccupied = (result === 'Occupied');
+            })
+            .catch(error => {
+                console.error('Status Error:', error);
             });
 
     }
 
-    // ==============================
+    // ==========================================
     // Tenant Search
-    // ==============================
+    // ==========================================
 
     handleSearch(event) {
 
         this.searchKey = event.target.value;
         this.selectedTenantName = this.searchKey;
 
-        // Search only after typing 2 characters
         if (!this.searchKey || this.searchKey.trim().length < 2) {
 
             this.tenantList = [];
@@ -85,41 +97,32 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
 
     }
 
-    // ==============================
+    // ==========================================
     // Input Handlers
-    // ==============================
+    // ==========================================
 
     handleStartDate(event) {
-
         this.startDate = event.target.value;
-
     }
 
     handleEndDate(event) {
-
         this.endDate = event.target.value;
-
     }
 
     handleAgreedRent(event) {
-
         this.agreedRent = event.target.value;
-
     }
 
     handleTerms(event) {
-
         this.terms = event.target.value;
-
     }
 
-    // ==============================
+    // ==========================================
     // Booking
-    // ==============================
+    // ==========================================
 
     handleBooking() {
 
-        // Tenant Validation
         if (!this.tenantId) {
 
             this.showToast(
@@ -127,12 +130,10 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
                 'Please select a Tenant.',
                 'error'
             );
-
             return;
 
         }
 
-        // Start Date Validation
         if (!this.startDate) {
 
             this.showToast(
@@ -140,12 +141,10 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
                 'Please select Start Date.',
                 'error'
             );
-
             return;
 
         }
 
-        // End Date Validation
         if (!this.endDate) {
 
             this.showToast(
@@ -153,12 +152,10 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
                 'Please select End Date.',
                 'error'
             );
-
             return;
 
         }
 
-        // Date Validation
         if (this.endDate <= this.startDate) {
 
             this.showToast(
@@ -166,12 +163,10 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
                 'End Date should be greater than Start Date.',
                 'error'
             );
-
             return;
 
         }
 
-        // Rent Validation
         if (!this.agreedRent || this.agreedRent <= 0) {
 
             this.showToast(
@@ -179,12 +174,9 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
                 'Agreed Rent should be greater than 0.',
                 'error'
             );
-
             return;
 
         }
-
-        // Call Apex
 
         bookProperty({
 
@@ -205,18 +197,17 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
                 'success'
             );
 
+            this.dispatchEvent(
+                new CustomEvent('bookingcomplete')
+            );
+
             this[NavigationMixin.Navigate]({
-
                 type: 'standard__recordPage',
-
                 attributes: {
-
                     recordId: this.recordId,
                     objectApiName: 'Property__c',
                     actionName: 'view'
-
                 }
-
             });
 
         })
@@ -233,9 +224,9 @@ export default class PropertyBooking extends NavigationMixin(LightningElement) {
 
     }
 
-    // ==============================
-    // Reusable Toast Method
-    // ==============================
+    // ==========================================
+    // Toast
+    // ==========================================
 
     showToast(title, message, variant) {
 

@@ -28,5 +28,23 @@ public static Decimal getPropertyRent(Id propertyId) {
     return property.Rent__c;
 
 }
+@AuraEnabled(cacheable=true)
+public static String getPropertyStatus(Id propertyId) {
+
+    Property__c property = [
+
+        SELECT Status__c
+
+        FROM Property__c
+
+        WHERE Id = :propertyId
+
+        LIMIT 1
+
+    ];
+
+    return property.Status__c;
+
+}
     
 }
